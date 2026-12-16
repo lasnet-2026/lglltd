@@ -6,6 +6,7 @@ import {
   PORT_SUNSET_IMAGE,
   ServiceItem,
 } from '../data/logisticsData';
+import ScrollReveal from './ScrollReveal';
 
 interface ServicesSectionProps {
   onOpenQuote: (defaultMode?: string) => void;
@@ -46,7 +47,7 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           {/* Left Narrative Column */}
-          <div className="lg:col-span-5">
+          <ScrollReveal delay={0.05} yOffset={24} className="lg:col-span-5">
             <p className="text-sm font-semibold text-[#D9530F] mb-2">Our Services</p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight text-balance mb-4">
               Complete Logistics Solutions for{' '}
@@ -89,7 +90,7 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
                 ))}
               </div>
             )}
-          </div>
+          </ScrollReveal>
 
           {/* Right 2x2 Dynamic Card Grid */}
           <div className="lg:col-span-7">
@@ -101,46 +102,52 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
                 const offsetClass = idx % 2 === 1 ? 'sm:translate-y-4' : '';
 
                 return (
-                  <button
+                  <ScrollReveal
                     key={service.id}
-                    type="button"
-                    onClick={() => setSelectedService(service)}
-                    className={`group relative text-left rounded-2xl overflow-hidden bg-[#0B2235] aspect-[4/3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 cursor-pointer transition-transform duration-200 hover:-translate-y-1 ${offsetClass}`}
+                    delay={0.12 + idx * 0.11}
+                    yOffset={28}
+                    className={offsetClass}
                   >
-                    {!isBroken && service.image ? (
-                      <img
-                        src={service.image}
-                        alt={service.title}
-                        referrerPolicy="no-referrer"
-                        onError={() =>
-                          setBrokenImages((prev) => ({ ...prev, [service.id]: true }))
-                        }
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    <button
+                      type="button"
+                      onClick={() => setSelectedService(service)}
+                      className="group relative w-full text-left rounded-2xl overflow-hidden bg-[#0B2235] aspect-[4/3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 cursor-pointer transition-transform duration-200 hover:-translate-y-1"
+                    >
+                      {!isBroken && service.image ? (
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setBrokenImages((prev) => ({ ...prev, [service.id]: true }))
+                          }
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-gradient-to-br from-[#0B2235] to-[#1D3E5A] flex items-center justify-center">
+                          <Icon className="w-12 h-12 text-orange-400/70" />
+                        </div>
+                      )}
+
+                      {/* Measured bottom scrim for accessible white labels */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-[#061421]/90 via-[#061421]/30 to-transparent"
                       />
-                    ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-[#0B2235] to-[#1D3E5A] flex items-center justify-center">
-                        <Icon className="w-12 h-12 text-orange-400/70" />
-                      </div>
-                    )}
 
-                    {/* Measured bottom scrim for accessible white labels */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#061421]/90 via-[#061421]/30 to-transparent"
-                    />
-
-                    <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
-                      <div>
-                        <h3 className="font-display text-lg font-bold text-white leading-snug">
-                          {service.title}
-                        </h3>
-                        <p className="text-xs text-slate-200 mt-0.5">{service.tagline}</p>
+                      <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
+                        <div>
+                          <h3 className="font-display text-lg font-bold text-white leading-snug">
+                            {service.title}
+                          </h3>
+                          <p className="text-xs text-slate-200 mt-0.5">{service.tagline}</p>
+                        </div>
+                        <span className="w-8 h-8 rounded-full bg-white/15 group-hover:bg-[#D9530F] text-white flex items-center justify-center shrink-0 transition-colors duration-150">
+                          <ArrowRight className="w-4 h-4" />
+                        </span>
                       </div>
-                      <span className="w-8 h-8 rounded-full bg-white/15 group-hover:bg-[#D9530F] text-white flex items-center justify-center shrink-0 transition-colors duration-150">
-                        <ArrowRight className="w-4 h-4" />
-                      </span>
-                    </div>
-                  </button>
+                    </button>
+                  </ScrollReveal>
                 );
               })}
             </div>
@@ -150,7 +157,7 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
         {/* Who Are We — Company Video Block (same white section, no separating line) */}
         <div id="who-are-we" className="mt-20 lg:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left 16:9 Company Video Player */}
-          <div className="lg:col-span-7">
+          <ScrollReveal delay={0.08} yOffset={28} className="lg:col-span-7">
             <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#081B2B]">
               <input
                 ref={fileInputRef}
@@ -212,10 +219,10 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
                 </>
               )}
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Narrative Column */}
-          <div className="lg:col-span-5">
+          <ScrollReveal delay={0.24} yOffset={24} className="lg:col-span-5">
             <p className="text-sm font-semibold text-[#D9530F] mb-2">Who Are We</p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight text-balance mb-4">
               Built on Trust. Driven by{' '}
@@ -234,7 +241,7 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
               <span aria-hidden="true">·</span>
               <span>Solution Always</span>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </div>
 

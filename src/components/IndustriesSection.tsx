@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ScrollReveal from './ScrollReveal';
 
 interface PartnersSectionProps {
   onOpenQuote: (defaultMode?: string) => void;
@@ -174,24 +175,25 @@ export default function IndustriesSection({ onOpenQuote }: PartnersSectionProps)
     setBrokenMap((prev) => ({ ...prev, [id]: true }));
   };
 
-  const renderTier = (partners: PartnerInfo[], gapClass: string) => (
+  const renderTier = (partners: PartnerInfo[], gapClass: string, baseDelay: number) => (
     <div className={`flex flex-wrap items-center justify-center ${gapClass}`}>
-      {partners.map((partner) => {
+      {partners.map((partner, idx) => {
         const isSelected = activePartner.id === partner.id;
         return (
-          <button
-            key={partner.id}
-            type="button"
-            onClick={() => setActivePartner(partner)}
-            onMouseEnter={() => setActivePartner(partner)}
-            onFocus={() => setActivePartner(partner)}
-            aria-label={`${partner.name}: ${partner.role}`}
-            className={`px-6 py-4 flex items-center justify-center bg-transparent transition-all duration-150 cursor-pointer hover:scale-105 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-xl ${
-              isSelected ? 'opacity-100 scale-[1.02]' : 'opacity-85 hover:opacity-100'
-            }`}
-          >
-            <PartnerLogo id={partner.id} brokenMap={brokenMap} onMarkBroken={markBroken} />
-          </button>
+          <ScrollReveal key={partner.id} delay={baseDelay + idx * 0.09} yOffset={22}>
+            <button
+              type="button"
+              onClick={() => setActivePartner(partner)}
+              onMouseEnter={() => setActivePartner(partner)}
+              onFocus={() => setActivePartner(partner)}
+              aria-label={`${partner.name}: ${partner.role}`}
+              className={`px-6 py-4 flex items-center justify-center bg-transparent transition-all duration-150 cursor-pointer hover:scale-105 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-xl ${
+                isSelected ? 'opacity-100 scale-[1.02]' : 'opacity-85 hover:opacity-100'
+              }`}
+            >
+              <PartnerLogo id={partner.id} brokenMap={brokenMap} onMarkBroken={markBroken} />
+            </button>
+          </ScrollReveal>
         );
       })}
     </div>
@@ -201,38 +203,40 @@ export default function IndustriesSection({ onOpenQuote }: PartnersSectionProps)
     <section id="partners" className="bg-white text-slate-900 py-20 lg:py-24">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
         {/* Centered Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <ScrollReveal delay={0.05} yOffset={22} className="text-center max-w-2xl mx-auto mb-14">
           <p className="text-sm font-semibold text-[#D9530F] mb-2">
             Trusted by Clients
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#081B2B] tracking-tight text-balance">
             Companies &amp; partners we work with
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* Descending Pyramid Logo Layout (3 -> 2 -> 1) */}
         <div className="space-y-8 max-w-5xl mx-auto">
-          {renderTier(ROW_TOP, 'gap-8 sm:gap-12 lg:gap-14')}
-          {renderTier(ROW_MIDDLE, 'gap-8 sm:gap-14 lg:gap-20')}
-          {renderTier(ROW_BOTTOM, 'gap-8')}
+          {renderTier(ROW_TOP, 'gap-8 sm:gap-12 lg:gap-14', 0.12)}
+          {renderTier(ROW_MIDDLE, 'gap-8 sm:gap-14 lg:gap-20', 0.32)}
+          {renderTier(ROW_BOTTOM, 'gap-8', 0.48)}
         </div>
 
         {/* Quiet Context Bar for Selected Partner */}
-        <div className="mt-14 pt-6 border-t border-slate-200 max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
-          <div>
-            <span className="font-display text-sm font-bold text-slate-900">
-              {activePartner.name}
-            </span>
-            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{activePartner.role}</p>
+        <ScrollReveal delay={0.54} yOffset={16}>
+          <div className="mt-14 pt-6 border-t border-slate-200 max-w-4xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+              <span className="font-display text-sm font-bold text-slate-900">
+                {activePartner.name}
+              </span>
+              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">{activePartner.role}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onOpenQuote()}
+              className="text-xs font-semibold text-[#D9530F] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Book a shipment with our carrier partners &rarr;
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenQuote()}
-            className="text-xs font-semibold text-[#D9530F] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Book a shipment with our carrier partners &rarr;
-          </button>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

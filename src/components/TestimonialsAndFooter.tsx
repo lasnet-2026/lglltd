@@ -10,6 +10,7 @@ import {
 import { ROAD_FREIGHT_IMAGE } from '../data/logisticsData';
 import type { PageRoute } from './Navbar';
 import BrandLogo from './BrandLogo';
+import ScrollReveal from './ScrollReveal';
 
 interface TestimonialsAndFooterProps {
   showCtaBanner?: boolean;
@@ -42,6 +43,7 @@ export default function TestimonialsAndFooter({
       {showCtaBanner && (
         <section className="relative bg-[#F5F7FA] overflow-hidden border-y border-slate-200">
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14">
+            <ScrollReveal delay={0.1} yOffset={26}>
             <div className="relative rounded-2xl overflow-hidden bg-[#081B2B] border border-slate-200">
               {!ctaError ? (
                 <img
@@ -109,6 +111,7 @@ export default function TestimonialsAndFooter({
                 </div>
               </div>
             </div>
+            </ScrollReveal>
           </div>
         </section>
       )}
@@ -117,7 +120,7 @@ export default function TestimonialsAndFooter({
       <footer id="contact" className="bg-[#06131F] text-slate-300 pt-16 pb-8">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-            <div className="lg:col-span-4">
+            <ScrollReveal delay={0.05} yOffset={20} className="lg:col-span-4">
               <button
                 type="button"
                 onClick={() => onNavigate('home', { sectionId: 'top' })}
@@ -133,9 +136,9 @@ export default function TestimonialsAndFooter({
               <p className="text-xs text-slate-400 mt-4">
                 Solution Always · Accredited Custom House Agent
               </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-2">
+            <ScrollReveal delay={0.14} yOffset={20} className="lg:col-span-2">
               <h3 className="font-display text-sm font-bold text-white mb-4">Quick Links</h3>
               <ul className="space-y-2.5 text-sm">
                 <li>
@@ -193,9 +196,9 @@ export default function TestimonialsAndFooter({
                   </button>
                 </li>
               </ul>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-3">
+            <ScrollReveal delay={0.22} yOffset={20} className="lg:col-span-3">
               <h3 className="font-display text-sm font-bold text-white mb-4">Our Services</h3>
               <ul className="space-y-2.5 text-sm">
                 {[
@@ -220,9 +223,9 @@ export default function TestimonialsAndFooter({
                   </li>
                 ))}
               </ul>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-3">
+            <ScrollReveal delay={0.3} yOffset={20} className="lg:col-span-3">
               <h3 className="font-display text-sm font-bold text-white mb-4">Visit &amp; Reach Us</h3>
               <ul className="space-y-3 text-sm">
                 <li className="flex items-start gap-2.5">
@@ -261,7 +264,7 @@ export default function TestimonialsAndFooter({
                 <span>Get a Quote</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
-            </div>
+            </ScrollReveal>
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">

@@ -1,5 +1,6 @@
 import { ArrowRight, Globe2, MapPin, Play, ShieldCheck, Clock } from 'lucide-react';
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { HERO_IMAGE } from '../data/logisticsData';
 
 interface HeroProps {
@@ -64,21 +65,41 @@ export default function Hero({ onOpenQuote, onOpenOverview }: HeroProps) {
       {/* Main Hero Copy */}
       <div className="relative z-10 max-w-[1200px] mx-auto w-full px-4 sm:px-6 pt-28 pb-10 lg:pt-36 lg:pb-12 flex-1 flex items-center">
         <div className="max-w-xl">
-          <p className="text-sm font-medium tracking-wide text-orange-300 mb-3">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="text-sm font-medium tracking-wide text-orange-300 mb-3"
+          >
             Accredited Custom House Agent · Ghana
-          </p>
+          </motion.p>
 
-          <h1 className="font-display font-bold text-white tracking-tight leading-[1.08] text-[clamp(2.25rem,4.4vw,3.75rem)] text-balance mb-5">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display font-bold text-white tracking-tight leading-[1.08] text-[clamp(2.25rem,4.4vw,3.75rem)] text-balance mb-5"
+          >
             Your Cargo
             <span className="block text-orange-400">Our Commitment</span>
-          </h1>
+          </motion.h1>
 
-          <p className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-md mb-8">
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base sm:text-lg text-slate-200 leading-relaxed max-w-md mb-8"
+          >
             An accredited custom house agent working with all shipping lines and terminals in
             Ghana for seamless imports, exports, warehousing, and freight forwarding.
-          </p>
+          </motion.p>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-4"
+          >
             <button
               type="button"
               onClick={() => onOpenQuote()}
@@ -98,19 +119,31 @@ export default function Hero({ onOpenQuote, onOpenOverview }: HeroProps) {
               </span>
               <span>Watch Overview</span>
             </button>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* 4-Column Capability Strip Integrated Inside Hero */}
-      <div className="relative z-10 max-w-[1200px] mx-auto w-full px-4 sm:px-6 pb-8">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-[1200px] mx-auto w-full px-4 sm:px-6 pb-8"
+      >
         <div className="bg-[#061421]/75 backdrop-blur-md border border-white/15 rounded-2xl">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-            {CAPABILITY_PILLARS.map((item) => {
+            {CAPABILITY_PILLARS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <div
+                <motion.div
                   key={item.title}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: 0.5 + idx * 0.09,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="flex items-center gap-3.5 px-5 py-4"
                 >
                   <div className="w-10 h-10 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-400 flex items-center justify-center shrink-0">
@@ -122,12 +155,12 @@ export default function Hero({ onOpenQuote, onOpenOverview }: HeroProps) {
                     </h2>
                     <p className="text-xs text-slate-300 mt-0.5">{item.description}</p>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

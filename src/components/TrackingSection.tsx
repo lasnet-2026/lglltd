@@ -14,6 +14,7 @@ import {
   SAMPLE_SHIPMENTS,
   ShipmentRecord,
 } from '../data/logisticsData';
+import ScrollReveal from './ScrollReveal';
 
 interface TrackingPageProps {
   onBackHome: () => void;
@@ -104,7 +105,7 @@ export default function TrackingSection({ onBackHome, onGoQuote }: TrackingPageP
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             {/* Left Cargo Plane Visual */}
-            <div className="lg:col-span-5 min-h-[320px]">
+            <ScrollReveal delay={0.08} yOffset={24} className="lg:col-span-5 min-h-[320px]">
               <div className="relative h-full w-full rounded-2xl overflow-hidden bg-[#081B2B] border border-slate-200">
                 {!imgError ? (
                   <img
@@ -131,10 +132,10 @@ export default function TrackingSection({ onBackHome, onGoQuote }: TrackingPageP
                   </p>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right Live Tracking Card */}
-            <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+            <ScrollReveal delay={0.22} yOffset={24} className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <h2 className="font-display text-2xl font-bold text-slate-900 tracking-tight">
                   Shipment Lookup
@@ -279,7 +280,7 @@ export default function TrackingSection({ onBackHome, onGoQuote }: TrackingPageP
                   </div>
                 )}
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>

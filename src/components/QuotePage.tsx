@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
+import ScrollReveal from './ScrollReveal';
 
 interface QuotePageProps {
   defaultMode?: string;
@@ -97,7 +98,7 @@ export function QuotePage({
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-14 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Quote Form Card */}
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+          <ScrollReveal delay={0.08} yOffset={24} className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
             {submittedRef ? (
               <div className="py-8 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center mx-auto">
@@ -285,10 +286,10 @@ export function QuotePage({
                 </div>
               </form>
             )}
-          </div>
+          </ScrollReveal>
 
           {/* Right Office & Direct Desk Info */}
-          <aside className="lg:col-span-5 space-y-5">
+          <ScrollReveal delay={0.22} yOffset={24} className="lg:col-span-5 space-y-5">
             <div className="bg-[#081B2B] text-white rounded-2xl p-6 sm:p-7 border border-white/10">
               <p className="text-xs font-semibold text-orange-400">Lionsgate Logistics Ltd.</p>
               <h2 className="font-display text-xl font-bold mt-1">
@@ -341,7 +342,7 @@ export function QuotePage({
                 Track Cargo
               </button>
             </div>
-          </aside>
+          </ScrollReveal>
         </div>
       </div>
     </div>

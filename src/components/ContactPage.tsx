@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import TdcLocationMap from './TdcLocationMap';
+import ScrollReveal from './ScrollReveal';
 
 interface ContactPageProps {
   onBackHome: () => void;
@@ -103,7 +104,7 @@ export default function ContactPage({
         {/* Top Interactive Map & Direct Desk Row */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Direct Office Info & Hours */}
-          <div className="lg:col-span-5 space-y-5">
+          <ScrollReveal delay={0.08} yOffset={24} className="lg:col-span-5 space-y-5">
             <div className="bg-[#081B2B] text-white rounded-2xl p-6 sm:p-7 border border-white/10">
               <p className="text-xs font-semibold text-orange-400">Lionsgate Logistics Ltd.</p>
               <h2 className="font-display text-xl font-bold mt-1">
@@ -217,15 +218,16 @@ export default function ContactPage({
                 </p>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right: Live Google Map of TDC Towers Community 2 */}
-          <div className="lg:col-span-7">
+          <ScrollReveal delay={0.24} yOffset={24} className="lg:col-span-7">
             <TdcLocationMap />
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Contact Inquiry Form Card */}
+        <ScrollReveal delay={0.14} yOffset={24}>
         <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 lg:p-10">
           {submittedRef ? (
             <div className="py-6 text-center space-y-4 max-w-lg mx-auto">
@@ -390,6 +392,7 @@ export default function ContactPage({
             </div>
           )}
         </div>
+        </ScrollReveal>
       </div>
     </div>
   );
