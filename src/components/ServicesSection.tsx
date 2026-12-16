@@ -1,12 +1,18 @@
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Ship, Plane, Truck, Warehouse, CheckCircle2, X, Play, Upload } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Ship, Plane, Truck, Warehouse, CheckCircle2, X, ExternalLink } from 'lucide-react';
 import {
   SERVICES,
   ADDITIONAL_CAPABILITIES,
-  PORT_SUNSET_IMAGE,
   ServiceItem,
 } from '../data/logisticsData';
 import ScrollReveal from './ScrollReveal';
+
+const FACEBOOK_VIDEO_SHARE_URL = 'https://www.facebook.com/share/v/1FbrukWkVm/';
+const FACEBOOK_VIDEO_CANONICAL_URL =
+  'https://www.facebook.com/lionsgatelogisticsltd/videos/586146986103142/';
+const FACEBOOK_VIDEO_EMBED_SRC = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
+  FACEBOOK_VIDEO_CANONICAL_URL
+)}&show_text=false&t=0`;
 
 interface ServicesSectionProps {
   onOpenQuote: (defaultMode?: string) => void;
@@ -23,24 +29,6 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [showAllCapabilities, setShowAllCapabilities] = useState(false);
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
-  const [companyVideoUrl, setCompanyVideoUrl] = useState<string | null>(null);
-  const [posterError, setPosterError] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (companyVideoUrl) {
-        URL.revokeObjectURL(companyVideoUrl);
-      }
-    };
-  }, [companyVideoUrl]);
-
-  const handleVideoUpload = (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    setCompanyVideoUrl(url);
-  };
 
   return (
     <section id="services" className="bg-white py-20 lg:py-24">
@@ -158,66 +146,27 @@ export default function ServicesSection({ onOpenQuote }: ServicesSectionProps) {
         <div id="who-are-we" className="mt-20 lg:mt-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left 16:9 Company Video Player */}
           <ScrollReveal delay={0.08} yOffset={28} className="lg:col-span-7">
-            <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#081B2B]">
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="video/*"
-                onChange={handleVideoUpload}
-                className="sr-only"
-                aria-label="Upload company introduction video"
+            <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#081B2B] border border-slate-200 shadow-sm">
+              <iframe
+                src={FACEBOOK_VIDEO_EMBED_SRC}
+                title="What We Do Here At Lionsgate Logistics Ltd. Co."
+                className="w-full h-full border-0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+                loading="lazy"
               />
-
-              {companyVideoUrl ? (
-                <video
-                  src={companyVideoUrl}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <>
-                  {!posterError ? (
-                    <img
-                      src={PORT_SUNSET_IMAGE}
-                      alt="Lionsgate Logistics Ltd. port operations overview"
-                      referrerPolicy="no-referrer"
-                      onError={() => setPosterError(true)}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-[#081B2B] to-[#1D3E5A]" />
-                  )}
-
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#061421]/85 via-[#061421]/35 to-[#061421]/20"
-                  />
-
-                  <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center">
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      aria-label="Upload and play company video"
-                      className="w-16 h-16 rounded-full bg-[#D9530F] hover:bg-[#C2450A] text-white flex items-center justify-center transition-transform duration-150 hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                      <Play className="w-6 h-6 fill-current ml-0.5" />
-                    </button>
-                    <p className="font-display text-lg font-bold text-white mt-4">
-                      Lionsgate Logistics Ltd. — Company Film
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="mt-3 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/25 rounded-full backdrop-blur-sm transition-colors cursor-pointer"
-                    >
-                      <Upload className="w-3.5 h-3.5" />
-                      <span>Upload Company Video</span>
-                    </button>
-                  </div>
-                </>
-              )}
+            </div>
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 px-1">
+              <span>What We Do Here At Lionsgate Logistics Ltd.</span>
+              <a
+                href={FACEBOOK_VIDEO_SHARE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-semibold text-[#D9530F] hover:underline"
+              >
+                <span>Watch on Facebook</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </ScrollReveal>
 
